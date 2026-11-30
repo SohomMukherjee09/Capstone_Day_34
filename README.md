@@ -3,34 +3,6 @@
 An end-to-end, fully offline **Retrieval-Augmented Generation (RAG)** engineering project built exclusively with open-source models running on CPU. This project demonstrates how to construct a deterministic Document Q&A system from scratch without external vector databases, paid LLM APIs, API keys, or inference-time internet calls.
 
 The system indexes Northwind Robotics' internal employee handbook (`D1`–`D7`), establishes a **Naive Dense Retrieval** baseline, upgrades it into a multi-stage **Advanced Retrieval** pipeline (metadata filtering + multi-query expansion + cross-encoder re-ranking), and evaluates both architectures quantitatively on a gold Q&A dataset using **Recall@k**, **Groundedness**, and **Answer Relevance**.
-
----
-
-## Table of Contents
-
-1. [Executive Summary & Engineering Philosophy](#1-executive-summary--engineering-philosophy)
-2. [Why RAG? The Core Problem Solved](#2-why-rag-the-core-problem-solved)
-3. [System Architecture & Data Flow](#3-system-architecture--data-flow)
-   - [Naive RAG Pipeline (Baseline)](#naive-rag-pipeline-baseline)
-   - [Advanced RAG Pipeline (Upgraded)](#advanced-rag-pipeline-upgraded)
-4. [Model Stack & Hardware Specifications](#4-model-stack--hardware-specifications)
-5. [Knowledge Base & Gold Dataset Reference](#5-knowledge-base--gold-dataset-reference)
-6. [Deep-Dive Walkthrough of Every Pipeline Step](#6-deep-dive-walkthrough-of-every-pipeline-step)
-   - [Step 1: Overlapping Sliding-Window Chunking](#step-1-overlapping-sliding-window-chunking)
-   - [Step 2: Bi-Encoder Embedding & NumPy Cosine Index](#step-2-bi-encoder-embedding--numpy-cosine-index)
-   - [Step 3: Naive Top-k Dense Retrieval](#step-3-naive-top-k-dense-retrieval)
-   - [Step 4: Grounded Answer Generation & Hallucination Control](#step-4-grounded-answer-generation--hallucination-control)
-   - [Step 5: Metadata Filtering](#step-5-metadata-filtering)
-   - [Step 6: Multi-Query Expansion & Cross-Encoder Re-Ranking](#step-6-multi-query-expansion--cross-encoder-re-ranking)
-7. [Evaluation Methodology & Mathematical Definitions](#7-evaluation-methodology--mathematical-definitions)
-   - [Metric 1: Recall@k (Retrieval Coverage)](#metric-1-recallk-retrieval-coverage)
-   - [Metric 2: Groundedness / Faithfulness (Hallucination Detection)](#metric-2-groundedness--faithfulness-hallucination-detection)
-   - [Metric 3: Answer Relevance (End-to-End Quality)](#metric-3-answer-relevance-end-to-end-quality)
-8. [Naive vs. Advanced Engineering Analysis](#8-naive-vs-advanced-engineering-analysis)
-9. [Installation & Execution Instructions](#9-installation--execution-instructions)
-10. [Troubleshooting & Strict Offline Mode](#10-troubleshooting--strict-offline-mode)
-11. [Production Scaling Roadmap](#11-production-scaling-roadmap)
-
 ---
 
 ## 1. Executive Summary & Engineering Philosophy
